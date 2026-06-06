@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOOP — Transforming Businesses Through Digital Innovation</title>
+<meta name="description" content="LOOP delivers professional CVs, AI optimization, high-ranking websites, branding, business systems, content creation, video production, and growth solutions.">
+<meta name="keywords" content="digital agency, CV creation, SEO websites, graphic design, video production, social media growth, business systems, Egypt">
+<meta name="author" content="LOOP Digital Agency">
+<meta property="og:title" content="LOOP — Transforming Businesses Through Digital Innovation">
+<meta property="og:description" content="Premium digital agency delivering CVs, websites, branding, systems, and growth solutions.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#020409;
+  --navy:#050d1a;
+  --navy2:#0a1628;
+  --blue:#1a6fff;
+  --blue2:#0d4fd4;
+  --purple:#7c3aed;
+  --purple2:#a855f7;
+  --white:#f0f4ff;
+  --muted:#8899bb;
+  --border:rgba(100,150,255,0.12);
+  --glass:rgba(10,22,40,0.7);
+  --glow:rgba(26,111,255,0.3);
+  --font-display:'Syne',sans-serif;
+  --font-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--black);color:var(--white);font-family:var(--font-body);font-size:16px;line-height:1.7;overflow-x:hidden}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px}
+
+/* LOADING SCREEN */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.8s ease,visibility 0.8s ease}
+#loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-logo{font-family:var(--font-display);font-size:80px;font-weight:800;letter-spacing:-4px;background:linear-gradient(135deg,#fff 0%,var(--blue) 50%,var(--purple2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:logoPulse 1.5s ease infinite}
+.loader-bar{width:220px;height:2px;background:rgba(255,255,255,0.1);border-radius:1px;margin-top:36px;overflow:hidden}
+.loader-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple2));border-radius:1px;animation:loadFill 2.2s ease forwards}
+.loader-text{margin-top:18px;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--muted);opacity:0;animation:fadeInUp 0.6s 0.5s ease forwards}
+@keyframes logoPulse{0%,100%{opacity:1}50%{opacity:0.5}}
+@keyframes loadFill{from{width:0}to{width:100%}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* BACKGROUND ELEMENTS */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");opacity:0.5;pointer-events:none;z-index:0}
+.grid-bg{position:fixed;inset:0;background-image:linear-gradient(rgba(26,111,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,111,255,0.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0}
+
+/* NAVIGATION */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;height:72px;display:flex;align-items:center;justify-content:space-between;transition:all 0.4s ease}
+nav.scrolled{background:rgba(2,4,9,0.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font-display);font-size:30px;font-weight:800;letter-spacing:-1px;background:linear-gradient(135deg,#fff,var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;letter-spacing:0.5px;transition:color 0.3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--blue);transition:width 0.3s}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border:none;padding:10px 26px;border-radius:100px;font-size:14px;font-weight:500;cursor:pointer;transition:all 0.3s;font-family:var(--font-body)}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(26,111,255,0.45)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none}
+.hamburger span{width:24px;height:2px;background:var(--white);border-radius:1px;transition:all 0.3s;display:block}
+.mobile-menu{display:none;position:fixed;inset:0;z-index:999;background:rgba(2,4,9,0.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:36px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:var(--white);text-decoration:none;font-family:var(--font-display);font-size:36px;font-weight:700;letter-spacing:-1px;transition:color 0.3s}
+.mobile-menu a:hover{color:var(--blue)}
+.mobile-close{position:absolute;top:28px;right:5%;font-size:36px;cursor:pointer;color:var(--muted);transition:color 0.3s;background:none;border:none;color:var(--muted)}
+.mobile-close:hover{color:var(--white)}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 5% 80px;overflow:hidden}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.25;pointer-events:none}
+.orb1{width:700px;height:700px;background:radial-gradient(circle,#1a6fff,transparent);top:-150px;right:-150px;animation:orbFloat 8s ease-in-out infinite}
+.orb2{width:500px;height:500px;background:radial-gradient(circle,#7c3aed,transparent);bottom:-100px;left:-80px;animation:orbFloat 10s ease-in-out infinite reverse}
+.orb3{width:350px;height:350px;background:radial-gradient(circle,#06b6d4,transparent);top:40%;left:40%;animation:orbFloat 7s ease-in-out infinite 2s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(25px,-35px) scale(1.05)}66%{transform:translate(-20px,25px) scale(0.95)}}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(26,111,255,0.1);border:1px solid rgba(26,111,255,0.25);border-radius:100px;padding:7px 18px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:28px}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue);animation:blink 2s infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.hero-content{position:relative;z-index:2;max-width:860px}
+h1{font-family:var(--font-display);font-size:clamp(42px,7.5vw,96px);font-weight:800;line-height:1.0;letter-spacing:-3px;margin-bottom:24px}
+.hero-gradient{background:linear-gradient(135deg,#fff 0%,#7eb3ff 40%,var(--purple2) 85%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-desc{font-size:clamp(16px,2vw,20px);color:var(--muted);max-width:640px;margin-bottom:48px;line-height:1.85;font-weight:300}
+.btn-group{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;text-decoration:none;padding:16px 36px;border-radius:100px;font-size:16px;font-weight:500;transition:all 0.3s;border:none;cursor:pointer;font-family:var(--font-body)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(26,111,255,0.45)}
+.btn-secondary{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--white);text-decoration:none;padding:16px 36px;border-radius:100px;font-size:16px;font-weight:500;transition:all 0.3s;border:1px solid rgba(255,255,255,0.15);cursor:pointer;font-family:var(--font-body)}
+.btn-secondary:hover{background:rgba(255,255,255,0.06);transform:translateY(-3px)}
+.hero-stats{display:flex;gap:52px;margin-top:80px;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column}
+.stat-num{font-family:var(--font-display);font-size:46px;font-weight:800;letter-spacing:-2px;background:linear-gradient(135deg,#fff,var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.stat-label{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--muted);font-size:10px;letter-spacing:3px;text-transform:uppercase}
+.scroll-line{width:1px;height:64px;background:linear-gradient(to bottom,var(--blue),transparent);animation:scrollLine 2s ease infinite}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* SECTIONS */
+section{position:relative;padding:110px 5%;z-index:1}
+.section-tag{display:inline-block;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:16px;font-weight:500}
+.section-title{font-family:var(--font-display);font-size:clamp(32px,5vw,58px);font-weight:800;letter-spacing:-2px;margin-bottom:20px;line-height:1.05}
+.section-sub{font-size:18px;color:var(--muted);max-width:600px;font-weight:300;line-height:1.8}
+.gradient-text{background:linear-gradient(135deg,var(--blue),var(--purple2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.divider{width:60px;height:3px;background:linear-gradient(90deg,var(--blue),var(--purple2));border-radius:2px;margin:20px 0 40px}
+.reveal{opacity:0;transform:translateY(44px);transition:opacity 0.85s cubic-bezier(0.25,0.46,0.45,0.94),transform 0.85s cubic-bezier(0.25,0.46,0.45,0.94)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ABOUT */
+#about{background:linear-gradient(180deg,var(--black) 0%,var(--navy) 100%)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:60px}
+.about-visual{position:relative;aspect-ratio:1;background:linear-gradient(135deg,var(--navy2),rgba(26,111,255,0.08));border-radius:28px;border:1px solid var(--border);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.about-visual::before{content:'LOOP';font-family:var(--font-display);font-size:180px;font-weight:800;color:rgba(26,111,255,0.04);letter-spacing:-10px;position:absolute;user-select:none}
+.about-rings{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(26,111,255,0.18);animation:ringPulse 4s ease-in-out infinite}
+.ring:nth-child(1){width:180px;height:180px;animation-delay:0s}
+.ring:nth-child(2){width:280px;height:280px;animation-delay:0.6s}
+.ring:nth-child(3){width:380px;height:380px;animation-delay:1.2s}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:0.4}50%{transform:scale(1.06);opacity:1}}
+.about-center{width:90px;height:90px;background:linear-gradient(135deg,var(--blue),var(--purple));border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:28px;font-weight:800;position:relative;z-index:2;box-shadow:0 0 50px rgba(26,111,255,0.55),0 0 100px rgba(26,111,255,0.25)}
+.values-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.value-card{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:24px;backdrop-filter:blur(12px);transition:all 0.35s ease}
+.value-card:hover{border-color:rgba(26,111,255,0.3);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.3)}
+.value-icon{font-size:34px;margin-bottom:12px}
+.value-card h4{font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:8px}
+.value-card p{font-size:13px;color:var(--muted);line-height:1.7}
+.timeline{margin-top:80px}
+.tl-item{display:flex;gap:32px;margin-bottom:44px;position:relative}
+.tl-item::before{content:'';position:absolute;left:19px;top:44px;width:1px;height:100%;background:linear-gradient(to bottom,rgba(26,111,255,0.4),transparent)}
+.tl-item:last-child::before{display:none}
+.tl-dot{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--purple));flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:14px;font-weight:700;box-shadow:0 0 20px rgba(26,111,255,0.4)}
+.tl-content h4{font-family:var(--font-display);font-size:19px;font-weight:700;margin-bottom:8px}
+.tl-content p{font-size:15px;color:var(--muted);line-height:1.7}
+
+/* SERVICES */
+#services{background:var(--black)}
+.services-intro{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:72px}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px}
+.service-card{background:linear-gradient(135deg,rgba(10,22,40,0.95),rgba(10,22,40,0.7));border:1px solid var(--border);border-radius:24px;padding:36px;position:relative;overflow:hidden;transition:all 0.4s ease;cursor:default}
+.service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,111,255,0.05),rgba(124,58,237,0.05));opacity:0;transition:opacity 0.4s}
+.service-card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--blue),var(--purple2),transparent);transform:scaleX(0);transition:transform 0.5s ease;transform-origin:left}
+.service-card:hover{transform:translateY(-8px);border-color:rgba(26,111,255,0.3);box-shadow:0 24px 64px rgba(0,0,0,0.45)}
+.service-card:hover::before{opacity:1}
+.service-card:hover::after{transform:scaleX(1)}
+.service-num{font-family:var(--font-display);font-size:12px;font-weight:700;color:var(--blue);letter-spacing:3px;text-transform:uppercase;margin-bottom:20px}
+.service-icon{width:60px;height:60px;background:linear-gradient(135deg,rgba(26,111,255,0.15),rgba(124,58,237,0.15));border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:24px;border:1px solid rgba(26,111,255,0.15)}
+.service-card h3{font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:-0.5px;margin-bottom:14px}
+.service-card p{font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.75}
+.service-features{list-style:none;display:flex;flex-direction:column;gap:9px}
+.service-features li{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:10px}
+.service-features li::before{content:'';width:5px;height:5px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--purple2));flex-shrink:0}
+.service-cta{display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-size:14px;color:var(--blue);font-weight:500;cursor:pointer;transition:gap 0.3s}
+.service-cta:hover{gap:14px}
+.portfolio-placeholder{margin-top:24px;background:rgba(26,111,255,0.04);border:1px dashed rgba(26,111,255,0.18);border-radius:12px;padding:18px;text-align:center;font-size:11px;letter-spacing:1.5px;color:rgba(26,111,255,0.45);text-transform:uppercase}
+
+/* PORTFOLIO */
+#portfolio{background:linear-gradient(180deg,var(--black) 0%,var(--navy) 100%)}
+.portfolio-filters{display:flex;gap:10px;flex-wrap:wrap;margin:40px 0}
+.filter-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:10px 22px;border-radius:100px;font-size:13px;cursor:pointer;transition:all 0.3s;font-family:var(--font-body)}
+.filter-btn.active,.filter-btn:hover{background:linear-gradient(135deg,var(--blue),var(--purple));border-color:transparent;color:#fff;transform:translateY(-2px)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.portfolio-item{position:relative;border-radius:20px;overflow:hidden;cursor:pointer;background:var(--navy2);border:1px solid var(--border);transition:all 0.4s ease}
+.portfolio-item:nth-child(3n+1){aspect-ratio:4/3}
+.portfolio-item:nth-child(3n+2){aspect-ratio:1/1}
+.portfolio-item:nth-child(3n){aspect-ratio:3/2}
+.portfolio-item:hover{transform:scale(1.03);box-shadow:0 24px 64px rgba(0,0,0,0.55);border-color:rgba(26,111,255,0.3)}
+.portfolio-placeholder-img{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(135deg,var(--navy2),rgba(26,111,255,0.08));min-height:200px}
+.portfolio-placeholder-img .ph-icon{font-size:44px;opacity:0.25}
+.portfolio-placeholder-img .ph-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);opacity:0.7}
+.portfolio-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(2,4,9,0.97),rgba(2,4,9,0.2));opacity:0;transition:opacity 0.35s;display:flex;flex-direction:column;justify-content:flex-end;padding:24px}
+.portfolio-item:hover .portfolio-overlay{opacity:1}
+.portfolio-overlay h4{font-family:var(--font-display);font-size:18px;font-weight:700}
+.portfolio-overlay span{font-size:11px;color:var(--blue);letter-spacing:2.5px;text-transform:uppercase;margin-top:4px}
+
+/* PROCESS */
+#process{background:var(--black)}
+.process-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.process-step{background:var(--glass);border:1px solid var(--border);border-radius:24px;padding:36px;position:relative;overflow:hidden;transition:all 0.4s ease;backdrop-filter:blur(12px)}
+.process-step:hover{border-color:rgba(26,111,255,0.3);transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.4)}
+.step-num{font-family:var(--font-display);font-size:80px;font-weight:800;color:rgba(26,111,255,0.07);position:absolute;top:12px;right:20px;line-height:1;user-select:none}
+.step-icon{font-size:38px;margin-bottom:20px}
+.process-step h3{font-family:var(--font-display);font-size:22px;font-weight:700;margin-bottom:12px}
+.process-step p{font-size:14px;color:var(--muted);line-height:1.75}
+
+/* TESTIMONIALS */
+#testimonials{background:linear-gradient(180deg,var(--black) 0%,var(--navy) 100%)}
+.testimonials-wrapper{position:relative;overflow:hidden;margin-top:60px}
+.testimonials-track{display:flex;gap:24px;transition:transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94)}
+.testimonial-card{flex:0 0 calc(33.333% - 16px);background:linear-gradient(135deg,rgba(10,22,40,0.95),rgba(10,22,40,0.7));border:1px solid var(--border);border-radius:24px;padding:36px;transition:all 0.4s ease}
+.testimonial-card:hover{border-color:rgba(26,111,255,0.3);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,0.4)}
+.stars{color:#ffd700;font-size:18px;margin-bottom:20px;letter-spacing:3px}
+.testimonial-text{font-size:15px;color:var(--muted);line-height:1.85;margin-bottom:28px;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:16px}
+.author-avatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--purple));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:16px;font-weight:700;flex-shrink:0}
+.author-name{font-family:var(--font-display);font-size:16px;font-weight:700}
+.author-role{font-size:12px;color:var(--muted);margin-top:3px}
+.testi-nav{display:flex;gap:12px;justify-content:center;margin-top:44px}
+.testi-dot{width:8px;height:8px;border-radius:50%;background:rgba(100,150,255,0.2);cursor:pointer;transition:all 0.3s;border:none;padding:0}
+.testi-dot.active{background:var(--blue);width:28px;border-radius:4px}
+
+/* CONTACT */
+#contact{background:var(--black)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:60px}
+.contact-form{background:var(--glass);border:1px solid var(--border);border-radius:24px;padding:48px;backdrop-filter:blur(12px)}
+.form-group{margin-bottom:24px}
+.form-group label{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;font-weight:500}
+.form-group input,
+.form-group select,
+.form-group textarea{width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:14px 18px;color:var(--white);font-family:var(--font-body);font-size:15px;transition:all 0.3s;outline:none;-webkit-appearance:none}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{border-color:rgba(26,111,255,0.5);background:rgba(26,111,255,0.05);box-shadow:0 0 0 3px rgba(26,111,255,0.1)}
+.form-group select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238899bb' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.form-group select option{background:var(--navy2);color:var(--white)}
+.form-group textarea{resize:vertical;min-height:130px}
+.form-group input::placeholder,
+.form-group textarea::placeholder{color:rgba(136,153,187,0.5)}
+.contact-info{display:flex;flex-direction:column;gap:16px}
+.contact-card{background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:28px;display:flex;align-items:center;gap:20px;backdrop-filter:blur(12px);transition:all 0.3s;text-decoration:none;color:inherit}
+.contact-card:hover{border-color:rgba(26,111,255,0.3);transform:translateX(8px);box-shadow:0 12px 36px rgba(0,0,0,0.3)}
+.contact-icon{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.contact-card h4{font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:4px}
+.contact-card p{font-size:14px;color:var(--muted)}
+.map-placeholder{background:linear-gradient(135deg,var(--navy2),rgba(26,111,255,0.08));border-radius:20px;border:1px solid var(--border);height:200px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;font-size:13px;color:var(--muted);letter-spacing:1px;margin-top:4px}
+
+/* FOOTER */
+footer{background:var(--navy);border-top:1px solid var(--border);padding:80px 5% 40px;position:relative;z-index:1}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
+.footer-brand{max-width:320px}
+.footer-logo{font-family:var(--font-display);font-size:34px;font-weight:800;letter-spacing:-1px;background:linear-gradient(135deg,#fff,var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:16px}
+.footer-desc{font-size:14px;color:var(--muted);line-height:1.85}
+.footer-socials{display:flex;gap:12px;margin-top:24px}
+.social-btn{width:42px;height:42px;background:rgba(255,255,255,0.04);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;text-decoration:none;color:var(--muted);border:1px solid var(--border);transition:all 0.3s}
+.social-btn:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-3px)}
+footer h4{font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:20px}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+footer ul a{color:var(--muted);text-decoration:none;font-size:14px;transition:color 0.3s}
+footer ul a:hover{color:var(--white)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-bottom p{font-size:13px;color:var(--muted)}
+.footer-badge{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--blue)}
+
+/* WHATSAPP */
+.whatsapp-float{position:fixed;bottom:32px;right:32px;z-index:998;width:62px;height:62px;background:linear-gradient(135deg,#25d366,#128c7e);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 8px 28px rgba(37,211,102,0.45);transition:all 0.3s}
+.whatsapp-float::before{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(37,211,102,0.35);animation:waPulseRing 2.5s ease infinite}
+.whatsapp-float:hover{transform:scale(1.12);box-shadow:0 14px 44px rgba(37,211,102,0.65)}
+@keyframes waPulseRing{0%,100%{transform:scale(1);opacity:0.7}50%{transform:scale(1.25);opacity:0}}
+
+/* RESPONSIVE */
+@media(max-width:1200px){
+  .testimonial-card{flex:0 0 calc(50% - 12px)}
+}
+@media(max-width:1024px){
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .services-intro{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .about-visual{max-height:400px}
+}
+@media(max-width:768px){
+  nav{padding:0 4%}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  h1{letter-spacing:-1.5px}
+  .hero-stats{gap:28px}
+  .stat-num{font-size:36px}
+  .services-grid{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr}
+  .portfolio-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:40px}
+  .values-grid{grid-template-columns:1fr}
+  .testimonial-card{flex:0 0 calc(100% - 0px)}
+  .whatsapp-float{bottom:24px;right:20px;width:54px;height:54px;font-size:26px}
+  .contact-form{padding:28px}
+}
+@media(max-width:560px){
+  section{padding:80px 4%}
+  .portfolio-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stats{gap:20px}
+  .btn-group{flex-direction:column}
+  .btn-primary,.btn-secondary{text-align:center;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- STRUCTURED DATA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "LOOP Digital Agency",
+  "description": "Premium digital agency delivering CVs, websites, branding, business systems, and growth solutions.",
+  "url": "https://www.loop-agency.com",
+  "logo": "https://www.loop-agency.com/logo.png",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+20-100-000-0000",
+    "contactType": "customer service",
+    "availableLanguage": ["Arabic", "English"]
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Alexandria",
+    "addressCountry": "EG"
+  },
+  "sameAs": [
+    "https://facebook.com/LOOPAgency",
+    "https://instagram.com/loop.agency",
+    "https://linkedin.com/company/loop-agency"
+  ]
+}
+</script>
+
+<!-- LOADER -->
+<div id="loader" role="status" aria-label="Loading LOOP Agency">
+  <div class="loader-logo">LOOP</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <div class="loader-text">Digital Innovation Agency</div>
+</div>
+
+<div class="grid-bg" aria-hidden="true"></div>
+
+<!-- WHATSAPP BUTTON -->
+<a href="https://wa.me/YOUR_NUMBER" target="_blank" rel="noopener noreferrer" class="whatsapp-float" title="Chat with us on WhatsApp" aria-label="Open WhatsApp chat">💬</a>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+  <button class="mobile-close" id="closeMenu" aria-label="Close menu">✕</button>
+  <a href="#hero" onclick="closeMobile()">Home</a>
+  <a href="#about" onclick="closeMobile()">About Us</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#portfolio" onclick="closeMobile()">Portfolio</a>
+  <a href="#process" onclick="closeMobile()">Process</a>
+  <a href="#testimonials" onclick="closeMobile()">Testimonials</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- NAVIGATION -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <a href="#hero" class="nav-logo" aria-label="LOOP Home">LOOP</a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+  <button class="hamburger" id="hamburger" aria-label="Open menu" onclick="document.getElementById('mobileMenu').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ======================== HERO ======================== -->
+<section id="hero" aria-label="Hero section">
+  <div class="hero-orb orb1" aria-hidden="true"></div>
+  <div class="hero-orb orb2" aria-hidden="true"></div>
+  <div class="hero-orb orb3" aria-hidden="true"></div>
+  <div class="hero-content reveal">
+    <div class="hero-tag">✦ Premium Digital Agency</div>
+    <h1>
+      <span class="hero-gradient">Transforming<br>Businesses</span><br>
+      Through Digital<br>Innovation
+    </h1>
+    <p class="hero-desc">LOOP delivers professional CVs, AI optimization, high-ranking websites, branding, business systems, content creation, video production, and growth solutions for individuals and companies.</p>
+    <div class="btn-group">
+      <a href="#contact" class="btn-primary">Start Your Project →</a>
+      <a href="#portfolio" class="btn-secondary">View Portfolio</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num counter" data-target="500">0</span><span style="font-family:var(--font-display);font-size:46px;font-weight:800;background:linear-gradient(135deg,#fff,var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent">+</span>
+        <span class="stat-label">Projects Completed</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num counter" data-target="200">0</span><span style="font-family:var(--font-display);font-size:46px;font-weight:800;background:linear-gradient(135deg,#fff,var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent">+</span>
+        <span class="stat-label">Satisfied Clients</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num counter" data-target="98">0</span><span style="font-family:var(--font-display);font-size:46px;font-weight:800;background:linear-gradient(135deg,#fff,var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent">%</span>
+        <span class="stat-label">Client Satisfaction</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">24/7</span>
+        <span class="stat-label">Support</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ======================== ABOUT ======================== -->
+<section id="about" aria-labelledby="about-title">
+  <div class="reveal">
+    <span class="section-tag">✦ About LOOP</span>
+    <h2 class="section-title" id="about-title">We Build Digital<br><span class="gradient-text">Legacies</span></h2>
+    <div class="divider"></div>
+    <p class="section-sub">A full-service digital agency born from the belief that every business deserves a world-class digital presence.</p>
+  </div>
+  <div class="about-grid">
+    <div class="reveal">
+      <p style="font-size:17px;color:var(--muted);line-height:1.9;margin-bottom:32px;font-weight:300">LOOP was founded with a singular mission: to democratize premium digital services for businesses of all sizes. We combine strategic thinking with cutting-edge technology and artful design to deliver transformative results.</p>
+      <p style="font-size:17px;color:var(--muted);line-height:1.9;margin-bottom:40px;font-weight:300">Our multidisciplinary team of designers, developers, strategists, and content creators work in harmony to ensure every project exceeds expectations and drives measurable business growth.</p>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">🚀</div>
+          <h4>Innovation First</h4>
+          <p>We leverage the latest technologies to deliver future-proof solutions that keep you ahead.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">💎</div>
+          <h4>Premium Quality</h4>
+          <p>Every pixel, every line of code is crafted to absolute perfection with no compromise.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🎯</div>
+          <h4>Results Driven</h4>
+          <p>We measure our success solely by your growth and return on investment.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <h4>True Partnership</h4>
+          <p>Your success is our success. We're fully invested in your long-term growth.</p>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="about-visual" aria-hidden="true">
+        <div class="about-rings">
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="about-center">L</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline reveal">
+    <h3 style="font-family:var(--font-display);font-size:30px;font-weight:700;margin-bottom:48px;letter-spacing:-1px">Our Journey</h3>
+    <div class="tl-item">
+      <div class="tl-dot">1</div>
+      <div class="tl-content"><h4>Foundation</h4><p>LOOP was established with a vision to transform how businesses present themselves in the digital world.</p></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">2</div>
+      <div class="tl-content"><h4>Expansion</h4><p>Scaled our services to cover the full spectrum of digital needs — design, development, content, and growth.</p></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">3</div>
+      <div class="tl-content"><h4>Innovation</h4><p>Integrated AI-powered tools and workflow automation to deliver faster, smarter, and more impactful results.</p></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">4</div>
+      <div class="tl-content"><h4>Today & Beyond</h4><p>500+ successful projects and growing — we continue to push the boundaries of digital excellence every day.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== SERVICES ======================== -->
+<section id="services" aria-labelledby="services-title">
+  <div class="services-intro">
+    <div class="reveal">
+      <span class="section-tag">✦ What We Do</span>
+      <h2 class="section-title" id="services-title">Premium Digital<br><span class="gradient-text">Services</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="reveal">
+      <p class="section-sub">From personal branding to enterprise systems, we deliver end-to-end digital solutions that transform your vision into measurable impact.</p>
+    </div>
+  </div>
+
+  <div class="services-grid">
+    <!-- SERVICE 1 -->
+    <article class="service-card reveal">
+      <div class="service-num">Service 01</div>
+      <div class="service-icon" aria-hidden="true">📄</div>
+      <h3>Professional CV Creation</h3>
+      <p>Crafting compelling career narratives that open doors and accelerate your professional journey to the next level.</p>
+      <ul class="service-features">
+        <li>ATS Friendly CVs</li>
+        <li>Executive CVs</li>
+        <li>AI Resume Optimization</li>
+        <li>LinkedIn Profile Optimization</li>
+        <li>Resume Review & Consultation</li>
+      </ul>
+      <div class="portfolio-placeholder">📁 Portfolio Showcase — Coming Soon</div>
+      <div class="service-cta">Explore Service →</div>
+    </article>
+
+    <!-- SERVICE 2 -->
+    <article class="service-card reveal">
+      <div class="service-num">Service 02</div>
+      <div class="service-icon" aria-hidden="true">🌐</div>
+      <h3>SEO Optimized Websites</h3>
+      <p>High-performance websites engineered to rank on Google, convert visitors, and scale with your business growth.</p>
+      <ul class="service-features">
+        <li>Personal & Corporate Websites</li>
+        <li>Landing Pages</li>
+        <li>Advanced SEO Optimization</li>
+        <li>Technical SEO & Core Web Vitals</li>
+        <li>Google Ranking Improvement</li>
+      </ul>
+      <div class="portfolio-placeholder">📁 Portfolio Showcase — Coming Soon</div>
+      <div class="service-cta">Explore Service →</div>
+    </article>
+
+    <!-- SERVICE 3 -->
+    <article class="service-card reveal">
+      <div class="service-num">Service 03</div>
+      <div class="service-icon" aria-hidden="true">🎨</div>
+      <h3>Graphic Design & Photoshop</h3>
+      <p>Visual storytelling that captures attention, communicates your brand's essence, and leaves a lasting impression.</p>
+      <ul class="service-features">
+        <li>Professional Photo Editing</li>
+        <li>Product & Background Editing</li>
+        <li>Company Logo Design</li>
+        <li>Brand Identity Design</li>
+        <li>Social Media & Sticker Design</li>
+      </ul>
+      <div class="portfolio-placeholder">📁 Portfolio Showcase — Coming Soon</div>
+      <div class="service-cta">Explore Service →</div>
+    </article>
+
+    <!-- SERVICE 4 -->
+    <article class="service-card reveal">
+      <div class="service-num">Service 04</div>
+      <div class="service-icon" aria-hidden="true">⚙️</div>
+      <h3>Business Management Systems</h3>
+      <p>Enterprise-grade systems that streamline operations, boost team efficiency, and power smarter business decisions.</p>
+      <ul class="service-features">
+        <li>ERP Systems</li>
+        <li>CRM Systems</li>
+        <li>Inventory Management</li>
+        <li>Employee Management</li>
+        <li>Workflow Automation & Dashboards</li>
+      </ul>
+      <div class="portfolio-placeholder">📁 Portfolio Showcase — Coming Soon</div>
+      <div class="service-cta">Explore Service →</div>
+    </article>
+
+    <!-- SERVICE 5 -->
+    <article class="service-card reveal">
+      <div class="service-num">Service 05</div>
+      <div class="service-icon" aria-hidden="true">🎙️</div>
+      <h3>Podcast & Commercial Production</h3>
+      <p>Studio-quality production that amplifies your voice and elevates your brand's visual and audio identity.</p>
+      <ul class="service-features">
+        <li>Podcast Recording</li>
+        <li>Commercial Photography</li>
+        <li>Advertising Videos</li>
+        <li>Corporate & Product Photography</li>
+        <li>Full Studio Production</li>
+      </ul>
+      <div class="portfolio-placeholder">📁 Portfolio Showcase — Coming Soon</div>
+      <div class="service-cta">Explore Service →</div>
+    </article>
+
+    <!-- SERVICE 6 -->
+    <article class="service-card reveal">
+      <div class="service-num">Service 06</div>
+      <div class="service-icon" aria-hidden="true">🎬</div>
+      <h3>Professional Video Editing</h3>
+      <p>Cinematic post-production that transforms raw footage into compelling, high-impact visual stories.</p>
+      <ul class="service-features">
+        <li>Commercial & Reels Editing</li>
+        <li>Motion Graphics</li>
+        <li>Professional Color Grading</li>
+        <li>Cinematic Editing</li>
+        <li>Corporate Video Production</li>
+      </ul>
+      <div class="portfolio-placeholder">📁 Portfolio Showcase — Coming Soon</div>
+      <div class="service-cta">Explore Service →</div>
+    </article>
+
+    <!-- SERVICE 7 -->
+    <article class="service-card reveal" style="grid-column:1/-1;max-width:520px">
+      <div class="service-num">Service 07</div>
+      <div class="service-icon" aria-hidden="true">📱</div>
+      <h3>Social Media Growth</h3>
+      <p>Data-driven social strategies that grow your audience, increase engagement, and build lasting brand authority.</p>
+      <ul class="service-features">
+        <li>Business Page Optimization</li>
+        <li>Content Strategy & Planning</li>
+        <li>Audience Growth</li>
+        <li>Engagement Increase</li>
+        <li>Digital Marketing Consultation</li>
+      </ul>
+      <div class="portfolio-placeholder">📁 Portfolio Showcase — Coming Soon</div>
+      <div class="service-cta">Explore Service →</div>
+    </article>
+  </div>
+</section>
+
+<!-- ======================== PORTFOLIO ======================== -->
+<section id="portfolio" aria-labelledby="portfolio-title">
+  <div class="reveal">
+    <span class="section-tag">✦ Our Work</span>
+    <h2 class="section-title" id="portfolio-title">Featured<br><span class="gradient-text">Portfolio</span></h2>
+    <div class="divider"></div>
+    <p class="section-sub">A showcase of projects that define digital excellence across every discipline we master.</p>
+  </div>
+
+  <div class="portfolio-filters" role="group" aria-label="Portfolio filter">
+    <button class="filter-btn active" data-filter="all">All Projects</button>
+    <button class="filter-btn" data-filter="cv">CV Projects</button>
+    <button class="filter-btn" data-filter="web">Websites</button>
+    <button class="filter-btn" data-filter="logo">Logos</button>
+    <button class="filter-btn" data-filter="design">Graphic Design</button>
+    <button class="filter-btn" data-filter="photo">Photography</button>
+    <button class="filter-btn" data-filter="video">Video</button>
+    <button class="filter-btn" data-filter="social">Social Media</button>
+  </div>
+
+  <div class="portfolio-grid" id="portfolioGrid">
+    <div class="portfolio-item" data-cat="cv"><div class="portfolio-placeholder-img"><span class="ph-icon">📄</span><span class="ph-label">CV Project</span></div><div class="portfolio-overlay"><h4>Executive Resume</h4><span>CV Projects</span></div></div>
+    <div class="portfolio-item" data-cat="web"><div class="portfolio-placeholder-img"><span class="ph-icon">🌐</span><span class="ph-label">Website</span></div><div class="portfolio-overlay"><h4>Corporate Website</h4><span>Websites</span></div></div>
+    <div class="portfolio-item" data-cat="logo"><div class="portfolio-placeholder-img"><span class="ph-icon">✦</span><span class="ph-label">Logo Design</span></div><div class="portfolio-overlay"><h4>Brand Identity</h4><span>Logos</span></div></div>
+    <div class="portfolio-item" data-cat="design"><div class="portfolio-placeholder-img"><span class="ph-icon">🎨</span><span class="ph-label">Graphic Design</span></div><div class="portfolio-overlay"><h4>Social Campaign</h4><span>Graphic Design</span></div></div>
+    <div class="portfolio-item" data-cat="photo"><div class="portfolio-placeholder-img"><span class="ph-icon">📸</span><span class="ph-label">Photography</span></div><div class="portfolio-overlay"><h4>Product Shoot</h4><span>Photography</span></div></div>
+    <div class="portfolio-item" data-cat="video"><div class="portfolio-placeholder-img"><span class="ph-icon">🎬</span><span class="ph-label">Video Production</span></div><div class="portfolio-overlay"><h4>Brand Commercial</h4><span>Video</span></div></div>
+    <div class="portfolio-item" data-cat="social"><div class="portfolio-placeholder-img"><span class="ph-icon">📱</span><span class="ph-label">Social Media</span></div><div class="portfolio-overlay"><h4>Growth Campaign</h4><span>Social Media</span></div></div>
+    <div class="portfolio-item" data-cat="web"><div class="portfolio-placeholder-img"><span class="ph-icon">⚡</span><span class="ph-label">Landing Page</span></div><div class="portfolio-overlay"><h4>SaaS Landing Page</h4><span>Websites</span></div></div>
+    <div class="portfolio-item" data-cat="cv"><div class="portfolio-placeholder-img"><span class="ph-icon">💼</span><span class="ph-label">CV Project</span></div><div class="portfolio-overlay"><h4>LinkedIn Profile</h4><span>CV Projects</span></div></div>
+    <div class="portfolio-item" data-cat="logo"><div class="portfolio-placeholder-img"><span class="ph-icon">🔷</span><span class="ph-label">Logo Design</span></div><div class="portfolio-overlay"><h4>Startup Rebrand</h4><span>Logos</span></div></div>
+    <div class="portfolio-item" data-cat="photo"><div class="portfolio-placeholder-img"><span class="ph-icon">🏢</span><span class="ph-label">Photography</span></div><div class="portfolio-overlay"><h4>Corporate Shoot</h4><span>Photography</span></div></div>
+    <div class="portfolio-item" data-cat="design"><div class="portfolio-placeholder-img"><span class="ph-icon">✏️</span><span class="ph-label">Graphic Design</span></div><div class="portfolio-overlay"><h4>Brand Collateral</h4><span>Graphic Design</span></div></div>
+  </div>
+</section>
+
+<!-- ======================== PROCESS ======================== -->
+<section id="process" aria-labelledby="process-title">
+  <div class="reveal">
+    <span class="section-tag">✦ How We Work</span>
+    <h2 class="section-title" id="process-title">Our Proven<br><span class="gradient-text">Process</span></h2>
+    <div class="divider"></div>
+    <p class="section-sub">A structured approach refined through hundreds of successful projects, designed to deliver exceptional results every time.</p>
+  </div>
+
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-num" aria-hidden="true">01</div>
+      <div class="step-icon" aria-hidden="true">💬</div>
+      <h3>Consultation</h3>
+      <p>We begin with a deep-dive discovery session to understand your goals, challenges, target audience, and complete vision for the project.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num" aria-hidden="true">02</div>
+      <div class="step-icon" aria-hidden="true">📋</div>
+      <h3>Planning</h3>
+      <p>Our strategists create a comprehensive roadmap with clear milestones, timelines, and deliverables tailored precisely to your objectives.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num" aria-hidden="true">03</div>
+      <div class="step-icon" aria-hidden="true">✏️</div>
+      <h3>Design</h3>
+      <p>Our creative team crafts visually stunning designs that align with your brand identity and deeply resonate with your target audience.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num" aria-hidden="true">04</div>
+      <div class="step-icon" aria-hidden="true">⚡</div>
+      <h3>Development</h3>
+      <p>Expert developers bring the designs to life with clean, scalable code built for peak performance, security, and long-term growth.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num" aria-hidden="true">05</div>
+      <div class="step-icon" aria-hidden="true">🔍</div>
+      <h3>Optimization</h3>
+      <p>Rigorous testing, SEO optimization, and performance tuning ensure your project is polished and ready to perform at its absolute peak.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num" aria-hidden="true">06</div>
+      <div class="step-icon" aria-hidden="true">🚀</div>
+      <h3>Delivery</h3>
+      <p>Seamless launch with full handover, documentation, training, and ongoing 24/7 support to guarantee your continued success.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== TESTIMONIALS ======================== -->
+<section id="testimonials" aria-labelledby="testimonials-title">
+  <div class="reveal">
+    <span class="section-tag">✦ Client Stories</span>
+    <h2 class="section-title" id="testimonials-title">What Clients<br><span class="gradient-text">Say About Us</span></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="testimonials-wrapper" role="region" aria-label="Testimonials carousel">
+    <div class="testimonials-track" id="testiTrack">
+      <div class="testimonial-card">
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+        <p class="testimonial-text">"LOOP completely transformed our digital presence. The website they built ranks on the first page of Google and our leads have increased by over 300%. Absolutely world-class work from start to finish."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" aria-hidden="true">AK</div>
+          <div><div class="author-name">Ahmed Karim</div><div class="author-role">CEO, TechStart Egypt</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+        <p class="testimonial-text">"The CV they created for me landed interviews at top companies I never thought possible. Their LinkedIn optimization doubled my profile views in just two weeks. Life-changing results."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" aria-hidden="true">SM</div>
+          <div><div class="author-name">Sara Mohamed</div><div class="author-role">Senior Software Engineer</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+        <p class="testimonial-text">"Our brand identity is now exactly what we envisioned. LOOP's design team delivered a logo and visual system that perfectly represents who we are. The quality is absolutely exceptional."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" aria-hidden="true">MH</div>
+          <div><div class="author-name">Mohamed Hassan</div><div class="author-role">Founder, Luxe Interiors</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+        <p class="testimonial-text">"The ERP system LOOP built for us saved over 20 hours per week in manual processes. The ROI was clearly evident within the first month. Highly recommend their business solutions."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" aria-hidden="true">RA</div>
+          <div><div class="author-name">Rania Aly</div><div class="author-role">Operations Director, RetailCo</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+        <p class="testimonial-text">"LOOP's video production team created a commercial that went completely viral on social media. The quality rivals top international productions. They are truly on a different level."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" aria-hidden="true">KO</div>
+          <div><div class="author-name">Khaled Omar</div><div class="author-role">Marketing Manager, BrandX</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="testi-nav" id="testiNav" role="group" aria-label="Testimonial navigation">
+    <button class="testi-dot active" onclick="goToSlide(0)" aria-label="Testimonial 1"></button>
+    <button class="testi-dot" onclick="goToSlide(1)" aria-label="Testimonial 2"></button>
+    <button class="testi-dot" onclick="goToSlide(2)" aria-label="Testimonial 3"></button>
+  </div>
+</section>
+
+<!-- ======================== CONTACT ======================== -->
+<section id="contact" aria-labelledby="contact-title">
+  <div class="reveal">
+    <span class="section-tag">✦ Get In Touch</span>
+    <h2 class="section-title" id="contact-title">Start Your<br><span class="gradient-text">Project Today</span></h2>
+    <div class="divider"></div>
+    <p class="section-sub">Ready to transform your digital presence? Let's create something extraordinary together.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-form reveal">
+      <h3 style="font-family:var(--font-display);font-size:24px;font-weight:700;margin-bottom:32px">Send Us a Message</h3>
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="John Smith" autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="john@example.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="+20 100 000 0000" autocomplete="tel">
+      </div>
+      <div class="form-group">
+        <label for="service">Service Needed</label>
+        <select id="service">
+          <option value="">Select a service...</option>
+          <option>Professional CV Creation</option>
+          <option>SEO Optimized Website</option>
+          <option>Graphic Design & Branding</option>
+          <option>Business Management System</option>
+          <option>Podcast & Commercial Production</option>
+          <option>Professional Video Editing</option>
+          <option>Social Media Growth</option>
+          <option>Multiple Services</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Your Message</label>
+        <textarea id="message" placeholder="Tell us about your project, goals, timeline, and any other details..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;font-size:16px;padding:18px" onclick="handleSubmit()">Send Message →</button>
+    </div>
+
+    <div class="contact-info reveal">
+      <a href="mailto:hello@loop-agency.com" class="contact-card">
+        <div class="contact-icon" style="background:rgba(26,111,255,0.15)" aria-hidden="true">📧</div>
+        <div><h4>Email Us</h4><p>hello@loop-agency.com</p></div>
+      </a>
+      <a href="https://wa.me/YOUR_NUMBER" target="_blank" rel="noopener" class="contact-card">
+        <div class="contact-icon" style="background:rgba(37,211,102,0.15)" aria-hidden="true">💬</div>
+        <div><h4>WhatsApp</h4><p>+20 100 000 0000</p></div>
+      </a>
+      <a href="https://facebook.com/LOOPAgency" target="_blank" rel="noopener" class="contact-card">
+        <div class="contact-icon" style="background:rgba(66,103,178,0.15)" aria-hidden="true">📘</div>
+        <div><h4>Facebook</h4><p>@LOOPAgency</p></div>
+      </a>
+      <a href="https://instagram.com/loop.agency" target="_blank" rel="noopener" class="contact-card">
+        <div class="contact-icon" style="background:rgba(225,48,108,0.15)" aria-hidden="true">📸</div>
+        <div><h4>Instagram</h4><p>@loop.agency</p></div>
+      </a>
+      <a href="https://linkedin.com/company/loop-agency" target="_blank" rel="noopener" class="contact-card">
+        <div class="contact-icon" style="background:rgba(0,119,181,0.15)" aria-hidden="true">💼</div>
+        <div><h4>LinkedIn</h4><p>LOOP Digital Agency</p></div>
+      </a>
+      <div class="map-placeholder" aria-label="Map placeholder">
+        <span style="font-size:36px" aria-hidden="true">📍</span>
+        <span style="font-weight:500">Alexandria, Egypt</span>
+        <span style="font-size:11px;letter-spacing:1.5px;text-align:center">REPLACE WITH GOOGLE MAPS EMBED</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== FOOTER ======================== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">LOOP</div>
+      <p class="footer-desc">Transforming businesses through digital innovation. We deliver premium digital solutions that drive measurable growth and lasting impact across every industry.</p>
+      <div class="footer-socials">
+        <a href="https://facebook.com/LOOPAgency" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">📘</a>
+        <a href="https://instagram.com/loop.agency" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">📸</a>
+        <a href="https://linkedin.com/company/loop-agency" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn">💼</a>
+        <a href="#" class="social-btn" aria-label="Twitter">🐦</a>
+        <a href="https://wa.me/YOUR_NUMBER" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">CV Creation</a></li>
+        <li><a href="#services">Website Development</a></li>
+        <li><a href="#services">Graphic Design</a></li>
+        <li><a href="#services">Business Systems</a></li>
+        <li><a href="#services">Video Production</a></li>
+        <li><a href="#services">Social Media Growth</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@loop-agency.com">📧 hello@loop-agency.com</a></li>
+        <li><a href="https://wa.me/YOUR_NUMBER">💬 WhatsApp Available</a></li>
+        <li><a href="#contact">📍 Alexandria, Egypt</a></li>
+        <li><a href="#contact">🕐 24/7 Support</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 LOOP Digital Agency. All rights reserved.</p>
+    <span class="footer-badge">✦ Premium Digital Solutions</span>
+  </div>
+</footer>
+
+<script>
+// LOADER
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    document.getElementById('loader').classList.add('hidden');
+  }, 2400);
+});
+
+// NAV SCROLL EFFECT
+window.addEventListener('scroll', function() {
+  var nav = document.getElementById('navbar');
+  if (window.scrollY > 60) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+});
+
+// MOBILE MENU
+function closeMobile() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+document.getElementById('closeMenu').addEventListener('click', closeMobile);
+
+// REVEAL ON SCROLL
+var revealObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry, i) {
+    if (entry.isIntersecting) {
+      setTimeout(function() {
+        entry.target.classList.add('visible');
+      }, i * 80);
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(function(el) {
+  revealObserver.observe(el);
+});
+
+// ANIMATED COUNTERS
+var counterObserver = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      var el = entry.target;
+      var target = parseInt(el.getAttribute('data-target'));
+      var current = 0;
+      var step = target / 60;
+      var timer = setInterval(function() {
+        current += step;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        el.textContent = Math.floor(current);
+      }, 25);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter').forEach(function(el) {
+  counterObserver.observe(el);
+});
+
+// PORTFOLIO FILTER
+document.querySelectorAll('.filter-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+    this.classList.add('active');
+    var filter = this.getAttribute('data-filter');
+    document.querySelectorAll('.portfolio-item').forEach(function(item) {
+      var show = filter === 'all' || item.getAttribute('data-cat') === filter;
+      item.style.transition = 'all 0.4s ease';
+      item.style.opacity = show ? '1' : '0.12';
+      item.style.transform = show ? 'scale(1)' : 'scale(0.94)';
+      item.style.pointerEvents = show ? 'all' : 'none';
+    });
+  });
+});
+
+// TESTIMONIALS CAROUSEL
+var currentSlide = 0;
+var track = document.getElementById('testiTrack');
+var dots = document.querySelectorAll('.testi-dot');
+
+function goToSlide(n) {
+  currentSlide = n;
+  var cards = track.querySelectorAll('.testimonial-card');
+  if (cards.length === 0) return;
+  var cardW = cards[0].offsetWidth + 24;
+  track.style.transform = 'translateX(-' + (n * cardW) + 'px)';
+  dots.forEach(function(d, i) {
+    d.classList.toggle('active', i === n);
+  });
+}
+
+setInterval(function() {
+  var next = (currentSlide + 1) % 3;
+  goToSlide(next);
+}, 4500);
+
+// PARALLAX MOUSE EFFECT
+document.addEventListener('mousemove', function(e) {
+  var x = (e.clientX / window.innerWidth - 0.5) * 24;
+  var y = (e.clientY / window.innerHeight - 0.5) * 24;
+  var orb1 = document.querySelector('.orb1');
+  var orb2 = document.querySelector('.orb2');
+  var orb3 = document.querySelector('.orb3');
+  if (orb1) orb1.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  if (orb2) orb2.style.transform = 'translate(' + (-x) + 'px,' + (-y) + 'px)';
+  if (orb3) orb3.style.transform = 'translate(' + (x * 0.5) + 'px,' + (y * 0.5) + 'px)';
+});
+
+// CONTACT FORM
+function handleSubmit() {
+  var name = document.getElementById('name').value;
+  var email = document.getElementById('email').value;
+  var message = document.getElementById('message').value;
+  if (!name || !email || !message) {
+    alert('Please fill in all required fields.');
+    return;
+  }
+  alert('Thank you, ' + name + '! Your message has been sent. We\'ll be in touch within 24 hours.');
+}
+
+// KEYBOARD NAVIGATION — ESC closes mobile menu
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeMobile();
+});
+</script>
+</body>
+</html>
